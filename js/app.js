@@ -70,6 +70,46 @@ function createMeta(label, value) {
   return item;
 }
 
+function resetForm() {
+  elements.noteForm.reset();
+  elements.noteId.value = "";
+  elements.formTitle.textContent = "Nova nota";
+  elements.submitButton.textContent = "Criar nota";
+  elements.cancelEditButton.classList.add("hidden");
+}
+
+function startEdit(nota) {
+  elements.noteId.value = nota.id;
+  elements.titulo.value = nota.titulo;
+  elements.conteudo.value = nota.conteudo;
+  elements.formTitle.textContent = "Editar nota";
+  elements.submitButton.textContent = "Salvar alteracao";
+  elements.cancelEditButton.classList.remove("hidden");
+  elements.titulo.focus();
+  showFeedback("Edite os campos e salve a alteracao.", "info");
+}
+
+async function deleteNote(id) {
+  const confirmed = window.confirm("Deseja excluir esta nota?");
+
+  if (!confirmed) {
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    await apiRequest(`/notas/${id}`, { method: "DELETE" });
+    resetForm();
+    await loadNotes({ silent: true });
+    showFeedback("Nota excluida com sucesso.", "success");
+  } catch (error) {
+    showFeedback(error.message || "Nao foi possivel excluir a nota.", "error");
+  } finally {
+    setLoading(false);
+  }
+}
+
 function renderNotes() {
   elements.notesList.innerHTML = "";
   elements.notesCount.textContent = `${notas.length} ${notas.length === 1 ? "nota" : "notas"}`;
@@ -96,19 +136,42 @@ function renderNotes() {
     meta.className = "note-meta";
     meta.append(createMeta("Criada", nota.criadoEm), createMeta("Atualizada", nota.atualizadoEm));
 
-    card.append(title, content, meta);
+    const actions = document.createElement("div");
+    actions.className = "note-actions";
+
+    const editButton = document.createElement("button");
+    editButton.className = "secondary-button";
+    editButton.type = "button";
+    editButton.textContent = "Editar";
+    editButton.addEventListener("click", () => startEdit(nota));
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "danger-button";
+    deleteButton.type = "button";
+    deleteButton.textContent = "Excluir";
+    deleteButton.addEventListener("click", () => deleteNote(nota.id));
+
+    actions.append(editButton, deleteButton);
+
+    card.append(title, content, meta, actions);
     elements.notesList.appendChild(card);
   });
 }
 
-async function loadNotes() {
+async function loadNotes({ silent = false } = {}) {
   setLoading(true);
-  showFeedback("Carregando notas...", "info");
+
+  if (!silent) {
+    showFeedback("Carregando notas...", "info");
+  }
 
   try {
     notas = await apiRequest("/notas");
     renderNotes();
-    clearFeedback();
+
+    if (!silent) {
+      clearFeedback();
+    }
   } catch (error) {
     showFeedback(error.message || "Nao foi possivel carregar as notas.", "error");
   } finally {
@@ -119,6 +182,7 @@ async function loadNotes() {
 async function handleSubmit(event) {
   event.preventDefault();
 
+  const noteId = elements.noteId.value;
   const payload = {
     titulo: elements.titulo.value,
     conteudo: elements.conteudo.value
@@ -127,14 +191,14 @@ async function handleSubmit(event) {
   setLoading(true);
 
   try {
-    await apiRequest("/notas", {
-      method: "POST",
+    await apiRequest(noteId ? `/notas/${noteId}` : "/notas", {
+      method: noteId ? "PUT" : "POST",
       body: JSON.stringify(payload)
     });
 
-    elements.noteForm.reset();
-    showFeedback("Nota criada com sucesso.", "success");
-    await loadNotes();
+    resetForm();
+    await loadNotes({ silent: true });
+    showFeedback(noteId ? "Nota atualizada com sucesso." : "Nota criada com sucesso.", "success");
   } catch (error) {
     showFeedback(error.message || "Nao foi possivel salvar a nota.", "error");
   } finally {
@@ -143,6 +207,10 @@ async function handleSubmit(event) {
 }
 
 elements.noteForm.addEventListener("submit", handleSubmit);
+elements.cancelEditButton.addEventListener("click", () => {
+  resetForm();
+  clearFeedback();
+});
 elements.refreshButton.addEventListener("click", loadNotes);
 
 loadNotes();
