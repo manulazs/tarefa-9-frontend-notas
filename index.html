@@ -9,9 +9,45 @@
   <body>
     <main class="app-shell">
       <section class="app-header">
-        <p class="eyebrow">Desenvolvimento Web - Tarefa 9</p>
-        <h1>Notas</h1>
-        <p class="subtitle">Aplicacao front-end para consumir uma API CRUD publicada no Render.</p>
+        <div>
+          <p class="eyebrow">Desenvolvimento Web - Tarefa 9</p>
+          <h1>Notas</h1>
+        </div>
+        <div class="api-status" id="apiStatus">API local</div>
+      </section>
+
+      <section class="workspace" aria-label="Gerenciamento de notas">
+        <form class="note-form" id="noteForm">
+          <input type="hidden" id="noteId">
+
+          <div class="form-header">
+            <h2 id="formTitle">Nova nota</h2>
+            <button class="secondary-button hidden" id="cancelEditButton" type="button">
+              Cancelar edicao
+            </button>
+          </div>
+
+          <label for="titulo">Titulo</label>
+          <input id="titulo" name="titulo" type="text" maxlength="80" autocomplete="off" required>
+
+          <label for="conteudo">Conteudo</label>
+          <textarea id="conteudo" name="conteudo" rows="7" maxlength="1200" required></textarea>
+
+          <button class="primary-button" id="submitButton" type="submit">Criar nota</button>
+        </form>
+
+        <section class="notes-panel" aria-live="polite">
+          <div class="panel-header">
+            <div>
+              <h2>Notas cadastradas</h2>
+              <p id="notesCount">0 notas</p>
+            </div>
+            <button class="secondary-button" id="refreshButton" type="button">Atualizar</button>
+          </div>
+
+          <div class="feedback" id="feedback" role="status"></div>
+          <div class="notes-list" id="notesList"></div>
+        </section>
       </section>
     </main>
     <script src="js/config.js"></script>

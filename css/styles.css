@@ -16,15 +16,27 @@ body {
   min-height: 100vh;
 }
 
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
 .app-shell {
   margin: 0 auto;
   max-width: 1120px;
-  padding: 32px 20px;
+  padding: 28px 20px;
 }
 
 .app-header {
-  display: grid;
+  align-items: end;
+  display: flex;
   gap: 8px;
+  justify-content: space-between;
   margin-bottom: 24px;
 }
 
@@ -49,4 +61,223 @@ h1 {
 .subtitle {
   color: #53616f;
   font-size: 1rem;
+}
+
+.api-status,
+.feedback {
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.api-status {
+  background: #e3efe5;
+  color: #25462a;
+  padding: 8px 12px;
+}
+
+.workspace {
+  align-items: start;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+}
+
+.note-form,
+.notes-panel,
+.note-card {
+  background: #ffffff;
+  border: 1px solid #d8dee4;
+  border-radius: 8px;
+}
+
+.note-form,
+.notes-panel {
+  box-shadow: 0 10px 28px rgb(23 32 42 / 8%);
+}
+
+.note-form {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+}
+
+.form-header,
+.panel-header,
+.note-actions {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+h2 {
+  font-size: 1.05rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+label {
+  color: #3c4650;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+input,
+textarea {
+  border: 1px solid #b8c0ca;
+  border-radius: 8px;
+  color: #17202a;
+  padding: 11px 12px;
+  width: 100%;
+}
+
+textarea {
+  min-height: 168px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #2364aa;
+  outline: 3px solid rgb(35 100 170 / 18%);
+}
+
+.primary-button,
+.secondary-button,
+.danger-button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 800;
+  min-height: 42px;
+  padding: 0 14px;
+}
+
+.primary-button {
+  background: #2364aa;
+  color: #ffffff;
+}
+
+.secondary-button {
+  background: #eef2f5;
+  border-color: #d8dee4;
+  color: #17202a;
+}
+
+.danger-button {
+  background: #fff1f0;
+  border-color: #f0b8b3;
+  color: #a4271b;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled,
+.danger-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.hidden {
+  display: none;
+}
+
+.notes-panel {
+  display: grid;
+  gap: 14px;
+  min-height: 360px;
+  padding: 18px;
+}
+
+.panel-header p {
+  color: #53616f;
+  margin: 4px 0 0;
+}
+
+.feedback {
+  display: none;
+  padding: 10px 12px;
+}
+
+.feedback.visible {
+  display: block;
+}
+
+.feedback.success {
+  background: #e3efe5;
+  color: #25462a;
+}
+
+.feedback.error {
+  background: #fff1f0;
+  color: #a4271b;
+}
+
+.feedback.info {
+  background: #eaf1fb;
+  color: #1b4f86;
+}
+
+.notes-list {
+  display: grid;
+  gap: 12px;
+}
+
+.empty-state {
+  align-items: center;
+  border: 1px dashed #b8c0ca;
+  border-radius: 8px;
+  color: #53616f;
+  display: flex;
+  justify-content: center;
+  min-height: 180px;
+  padding: 20px;
+  text-align: center;
+}
+
+.note-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.note-card h3 {
+  font-size: 1rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.note-card p {
+  color: #344150;
+  line-height: 1.5;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.note-meta {
+  color: #647282;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  gap: 8px 14px;
+}
+
+@media (max-width: 760px) {
+  .app-header,
+  .workspace,
+  .form-header,
+  .panel-header {
+    align-items: stretch;
+    display: grid;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .secondary-button,
+  .primary-button,
+  .danger-button {
+    width: 100%;
+  }
 }
