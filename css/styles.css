@@ -170,6 +170,25 @@ textarea:focus {
   color: #a4271b;
 }
 
+.primary-button:hover:not(:disabled) {
+  background: #1d548e;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: #e1e7ed;
+}
+
+.danger-button:hover:not(:disabled) {
+  background: #ffe1dd;
+}
+
+.primary-button:focus-visible,
+.secondary-button:focus-visible,
+.danger-button:focus-visible {
+  outline: 3px solid rgb(35 100 170 / 24%);
+  outline-offset: 2px;
+}
+
 .primary-button:disabled,
 .secondary-button:disabled,
 .danger-button:disabled {
@@ -238,6 +257,14 @@ textarea:focus {
   display: grid;
   gap: 12px;
   padding: 16px;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.note-card:hover {
+  border-color: #aeb8c3;
+  box-shadow: 0 8px 18px rgb(23 32 42 / 7%);
 }
 
 .note-card h3 {
@@ -271,7 +298,16 @@ textarea:focus {
     display: grid;
   }
 
+  .app-shell {
+    padding: 18px 14px;
+  }
+
   .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .note-actions {
+    display: grid;
     grid-template-columns: 1fr;
   }
 
